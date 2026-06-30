@@ -41,7 +41,7 @@ resource "aws_backup_plan" "this" {
 }
 
 resource "aws_backup_selection" "this" {
-  count        = length(var.backup_resource_arns) == 0 ? 0 : 1
+  count = var.enable_backup ? 1 : 0
   iam_role_arn = aws_iam_role.backup.arn
   name         = "${var.name}-${var.environment}-selection"
   plan_id      = aws_backup_plan.this.id

@@ -12,7 +12,10 @@ module "karpenter" {
 }
 
 resource "aws_ec2_tag" "subnet_discovery" {
-  for_each    = var.enabled ? toset(var.private_subnet_ids) : toset([])
+  for_each = var.enabled ? {
+    for idx, subnet_id in var.private_subnet_ids : idx => subnet_id
+  } : {}
+
   resource_id = each.value
   key         = "karpenter.sh/discovery"
   value       = var.cluster_name

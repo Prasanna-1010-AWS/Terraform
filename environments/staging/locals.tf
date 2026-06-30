@@ -1,5 +1,5 @@
 locals {
-  project                 = "astronomy-shop"
+  project                 = "ashop"
   environment             = "staging"
   app_namespace           = local.environment
   effective_app_namespace = var.app_namespace != "" ? var.app_namespace : local.app_namespace
@@ -35,7 +35,7 @@ locals {
     Component     = "platform"
     Environment   = local.environment
     ManagedBy     = "Terraform"
-    TerraformRoot = "environments/${local.environment}"
+    TerraformRoot = "environments.${local.environment}"
     Repository    = var.github_repo
     Owner         = var.github_org
     Region        = var.aws_region

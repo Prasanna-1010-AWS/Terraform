@@ -8,7 +8,10 @@ resource "aws_security_group" "rds" {
 }
 
 resource "aws_security_group_rule" "rds_from_apps" {
-  for_each                 = var.enable_rds ? toset(var.app_security_group_ids) : toset([])
+  for_each = var.enable_rds ? {
+    for idx, sg in var.app_security_group_ids : idx => sg
+  } : {}
+
   type                     = "ingress"
   from_port                = 5432
   to_port                  = 5432
@@ -51,7 +54,10 @@ resource "aws_security_group" "redis" {
 }
 
 resource "aws_security_group_rule" "redis_from_apps" {
-  for_each                 = var.enable_redis ? toset(var.app_security_group_ids) : toset([])
+  for_each = var.enable_redis ? {
+    for idx, sg in var.app_security_group_ids : idx => sg
+  } : {}
+
   type                     = "ingress"
   from_port                = 6379
   to_port                  = 6379

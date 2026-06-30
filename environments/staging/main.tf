@@ -292,6 +292,7 @@ module "backup" {
 
   name        = local.project
   environment = local.environment
+  enable_backup = var.enable_backup
   kms_key_arn = module.security.kms_key_arn
   backup_resource_arns = compact([
     module.data_stores.rds_instance_arn,
