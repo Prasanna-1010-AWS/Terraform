@@ -1,0 +1,27 @@
+aws_region = "ap-south-1"
+azs        = ["ap-south-1a", "ap-south-1b", "ap-south-1c"]
+
+domain_name                = ""
+cloudfront_certificate_arn = ""
+alb_dns_name               = ""
+enable_edge                = false
+github_org                 = "Prasanna-1010-AWS"
+github_repo                = "astronomy-shop-main"
+gitops_repository_url      = "https://github.com/Prasanna-1010-AWS/astronomy-shop-gitops.git"
+github_oidc_provider_arn   = null
+alert_email                = "platform-alerts@example.com"
+
+enable_nat_gateway          = true
+single_nat_gateway          = false
+enable_guardduty            = true
+enable_security_hub         = true
+enable_rds                  = true
+enable_redis                = true
+enable_velero               = true
+enable_backup               = true
+enable_finops               = true
+enable_kubecost             = false
+enable_dr_replica_bucket    = false
+
+eks_endpoint_public_access_cidrs = ["0.0.0.0/0"]
+create_gitops_root_application   = true

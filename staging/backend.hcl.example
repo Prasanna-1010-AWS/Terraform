@@ -1,0 +1,4 @@
+bucket         = "replace-with-terraform-state-bucket"
+dynamodb_table = "replace-with-terraform-lock-table"
+region         = "ap-south-1"
+encrypt        = true
